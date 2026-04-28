@@ -22,6 +22,21 @@ const productos = [
         imagen: "https://www.kado.cl/cdn/shop/files/Botellaaguasport.webp?v=1700503990"
     }
 ];
+//sacado de la web de aut0 
+let auth0Client = null;
+
+const authConfig = {
+    domain: "dev-criptzoi5hfjmvlt.us.auth0.com",
+    clientId: "EYpYeIygK7OxsDVEjB4kcUnFwjQgkGgq",
+    authorizationParams: {
+        redirect_uri: window.location.origin
+    }
+};
+
+const btnLogin = document.getElementById("btn-login");
+const btnLogout = document.getElementById("btn-logout");
+const usuarioDiv = document.getElementById("usuario");
+
 //tomado de un ejemplo en github funciona 
 const contenedorProductos = document.getElementById("productos");
 const carritoDiv = document.getElementById("carrito");
@@ -172,3 +187,43 @@ formPago.addEventListener("submit", function(e) {
 
 mostrarProductos();
 mostrarCarrito();
+
+//codg tomado de la paguina auth0 
+
+async function configurarAuth0() {
+    auth0Client = await auth0.createAuth0Client(authConfig);
+
+    if (window.location.search.includes("code=") && window.location.search.includes("state=")) {
+        await auth0Client.handleRedirectCallback();
+        window.history.replaceState({}, document.title, "/");
+    }
+
+    const autenticado = await auth0Client.isAuthenticated();
+
+    if (autenticado) {
+        const user = await auth0Client.getUser();
+        usuarioDiv.textContent = `Bienvenido/a, ${user.name || user.email}`;
+        btnLogin.classList.add("oculto");
+        btnLogout.classList.remove("oculto");
+    } else {
+        usuarioDiv.textContent = "Usuario no autenticado";
+        btnLogin.classList.remove("oculto");
+        btnLogout.classList.add("oculto");
+    }
+}
+
+btnLogin.addEventListener("click", async () => {
+    await auth0Client.loginWithRedirect();
+});
+
+btnLogout.addEventListener("click", () => {
+    sessionStorage.clear();
+
+    auth0Client.logout({
+        logoutParams: {
+            returnTo: window.location.origin
+        }
+    });
+});
+
+configurarAuth0();
