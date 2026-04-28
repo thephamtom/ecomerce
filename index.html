@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">  <!--no olvidar el lenguaje --> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportyStyle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SportyStyle</h1>
+        <p>Tu tienda deportiva online</p>
+
+        <div class="sesion">
+            <button id="btn-login">Iniciar sesión</button>
+            <button id="btn-logout" class="oculto">Cerrar sesión</button>
+            <p id="usuario">Usuario no autenticado</p>
+        </div>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Productos</h2>
+            <div id="productos" class="productos"><div>
+        </section>
+
+        <section>
+            <h2>Carrito de compras</h2>
+            <div id="carrito">
+                <p>El carrito está vacío.</p>
+            </div>
+            <h3 id="total">Total: $0</h3>
+    </section>
+
+        <section>
+            <h2>Pago y despacho</h2>
+
+            <form id="form-pago">
+                <input type="text" id="nombre" placeholder="Nombre completo" required>
+                <input type="text" id="direccion" placeholder="Dirección de envío" required>
+                <input type="email" id="correo" placeholder="Correo electrónico" required>
+                <input type="text" id="telefono" placeholder="Teléfono" required>
+
+                <button type="submit">Finalizar compra</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Confirmación</h2>
+            <div id="confirmacion">
+                <p>Aquí aparecerá la confirmación de compra.</p>
+            </div>
+        </section>
+
+</main>
+
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
