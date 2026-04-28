@@ -5,21 +5,21 @@ const productos = [
         nombre: "Camiseta DryFit",
         descripcion: "Diseño creado con tela ligera y respirable para entrenamiento sin oleres.",
         precio: 14990,
-        imagen: "https://picsum.photos/300/200?random=1"
+        imagen: "https://fourstore.cl/cdn/shop/files/Polera-Dryfit-Azul.jpg?v=1728667787"
     },
     {
         id: 2,
         nombre: "Pantalón Runner",
         descripcion: "Comodo, flexible y diseñado para movimientos repetitivos, con proteccion en la entrepierna.",
         precio: 21990,
-        imagen: "https://picsum.photos/300/200?random=2"
+        imagen: "https://sportconnect.cl/wp-content/uploads/2024/08/Jogger-1.png"
     },
     {
         id: 3,
         nombre: "Botella Sport",
         descripcion: "Botella reutilizable ideal para deporte, libre de toxicos dañinos.",
         precio: 7990,
-        imagen: "https://picsum.photos/300/200?random=3"
+        imagen: "https://www.kado.cl/cdn/shop/files/Botellaaguasport.webp?v=1700503990"
     }
 ];
 //tomado de un ejemplo en github funciona 
