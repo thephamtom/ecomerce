@@ -1,3 +1,4 @@
+//version 2, no me quieren figurar en la pag creo que falta algo revisa esto yo del futuro. 
 const productos = [
     {
         id: 1,
